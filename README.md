@@ -30,7 +30,37 @@ CSS and ES modules under `game/`, split by job: `data.js` (suits, lanes,
 the 19-card pool), `engine.js` (pure rules and Sister Vane's AI),
 `audio.js` (synth sound) and `main.js` (rendering and input).
 
+## Screenshots
+
+| Table | Title |
+|---|---|
+| ![The duel table: three shrine lanes, hand and log](screenshots/1-table.jpg) | ![Title screen](screenshots/2-title.jpg) |
+| ![Victory screen](screenshots/3-victory.jpg) | ![Defeat screen](screenshots/4-defeat.jpg) |
+
+## Polish & accessibility
+
+Every interaction answers back: hand cards fan out, deal in staggered, tilt
+in 3D toward the pointer with a moving shine, and lift/glow on hover, focus
+and selection; playable cards breathe green, highlighted shrine lanes invite
+the drop, and targets pulse red. Damage, healing and deaths burst into
+particles with floating numbers on the exact card or keeper affected, big
+hits shake the table, illegal moves shake the card with a low buzz, and turn
+banners mark whose move it is. You can click **or drag** a card onto its lane,
+target or Sister Vane. Sound is layered WebAudio synthesis (oscillators plus
+filtered noise, slight detune so repeats never sound identical) through one
+master gain: the ♪ slider, `M`, and `+`/`-` control volume/mute, and both
+persist between visits. Keyboard play covers keeper portraits and lanes
+(Tab + Enter/Space) as well as 1–8/E/H/M/R; focus rings, ARIA labels/pressed
+states, a polite live prompt, low-life warning vignette, responsive layouts
+down to phone widths, and `prefers-reduced-motion` support (particles, shake
+and tilt switch off) are built in. Still zero libraries and zero network
+requests — every effect is hand-rolled CSS/JS/WebAudio.
+
 ## Run it
+
+On GitHub Pages the repository root plays the game directly: the polished
+root `index.html` embeds `game/index.html` full-screen (forwarding any
+`?seed=` query), with a direct link as fallback.
 
 ```sh
 node serve.ts
